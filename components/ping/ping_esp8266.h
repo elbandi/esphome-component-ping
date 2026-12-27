@@ -52,7 +52,7 @@ class PingSensorESP8266 : public PingSensor {
         loss = (float) total_failed_count / response.total_sent;
       }
 
-      int mean = 0;
+      float mean = NAN;
       if (response.total_recv != 0) {
         mean = total_success_time / response.total_recv;
       }
@@ -61,7 +61,7 @@ class PingSensorESP8266 : public PingSensor {
       this->set_latest_latency(mean);
       this->result_ready_ = true;
 
-      ESP_LOGD(TAG, "packet loss: %0.1f %% latency: %d ms", loss * 100, mean);
+      ESP_LOGD(TAG, "packet loss: %0.1f %% latency: %.0f ms", loss * 100, mean);
       this->reset();
       return true;
     });
