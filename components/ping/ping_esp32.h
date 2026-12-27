@@ -101,7 +101,7 @@ class PingSensorESP32 : public PingSensor {
              received, loss, total_time_ms, mean);
 
     this->set_latest_loss(loss);
-    this->set_latest_latency(mean);
+    this->set_latest_latency(received != 0 ? mean : NAN);
     this->result_ready_ = true;
     this->reset();
     esp_ping_delete_session(hdl);

@@ -17,6 +17,7 @@
 #pragma once
 
 #include <atomic>
+#include <cmath>
 
 #include "esphome/components/sensor/sensor.h"
 
@@ -43,7 +44,7 @@ class PingSensor : public sensor::Sensor, public PollingComponent {
   void set_target(const std::string address) { target = address; }
   void set_timeout(uint32_t timeout_ms) { timeout = timeout_ms; }
 
-  int get_latest_latency() { return latest_latency; }
+  float get_latest_latency() { return latest_latency; }
   float get_latest_loss() { return latest_loss; }
 
   void set_packet_loss_sensor(sensor::Sensor *packet_loss_sensor) { packet_loss_sensor_ = packet_loss_sensor; }
@@ -51,7 +52,8 @@ class PingSensor : public sensor::Sensor, public PollingComponent {
 
  private:
  protected:
-  int latest_latency = -1;
+  /* NAN when no reply was received */
+  float latest_latency = NAN;
   int timeout = 1000;
   int n_packet = 13;
   float latest_loss = -1;
@@ -61,7 +63,7 @@ class PingSensor : public sensor::Sensor, public PollingComponent {
   sensor::Sensor *latency_sensor_{nullptr};
 
   void set_latest_loss(float f) { latest_loss = f; }
-  void set_latest_latency(int i) { latest_latency = i; }
+  void set_latest_latency(float f) { latest_latency = f; }
 
   void publish_() {
     if (this->packet_loss_sensor_ != nullptr) {
