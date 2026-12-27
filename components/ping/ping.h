@@ -70,7 +70,7 @@ class PingSensor : public sensor::Sensor, public PollingComponent {
       this->packet_loss_sensor_->publish_state(this->latest_loss);
     }
     if (this->latency_sensor_ != nullptr) {
-      this->latency_sensor_->publish_state((float) this->latest_latency / 1000);
+      this->latency_sensor_->publish_state((float) this->latest_latency);
     }
   }
 };
