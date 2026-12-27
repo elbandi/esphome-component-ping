@@ -22,7 +22,7 @@ from esphome.const import (
     CONF_TIMEOUT,
     STATE_CLASS_MEASUREMENT,
     UNIT_PERCENT,
-    UNIT_SECOND,
+    UNIT_MILLISECOND,
     ICON_EMPTY,
     DEVICE_CLASS_EMPTY,
 )
@@ -64,7 +64,7 @@ CONFIG_SCHEMA = cv.Schema(
             state_class=STATE_CLASS_MEASUREMENT,
         ),
         cv.Optional(CONF_LATENCY): sensor.sensor_schema(
-            unit_of_measurement=UNIT_SECOND,
+            unit_of_measurement=UNIT_MILLISECOND,
             icon=ICON_EMPTY,
             accuracy_decimals=0,
             device_class=DEVICE_CLASS_EMPTY,

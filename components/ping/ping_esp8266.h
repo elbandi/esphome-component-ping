@@ -78,7 +78,7 @@ class PingSensorESP8266 : public PingSensor {
       packet_loss_sensor_->publish_state(loss);
     }
     if (latency_ms >= 0 && this->latency_sensor_ != nullptr) {
-      latency_sensor_->publish_state((float) latency_ms / 1000);
+      latency_sensor_->publish_state((float) latency_ms);
     }
     ping.begin(target.c_str(), n_packet, timeout);
   }

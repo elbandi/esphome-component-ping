@@ -46,7 +46,7 @@ class PingSensorESP32 : public PingSensor {
       packet_loss_sensor_->publish_state(loss);
     }
     if (latency_ms >= 0 && this->latency_sensor_ != nullptr) {
-      latency_sensor_->publish_state((float) latency_ms / 1000);
+      latency_sensor_->publish_state((float) latency_ms);
     }
     err = esp_ping_new_session(&ping_config, &cbs, &ping);
     if (err != ESP_OK) {
